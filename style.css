@@ -1,0 +1,1200 @@
+/* ==========================================================================
+   SISTEMA DE DISEÑO & VARIABLES (Estética Premium Cyberpunk-Sleek)
+   ========================================================================== */
+:root {
+    /* Paleta de Colores HSL */
+    --bg-obsidian: hsl(240, 10%, 4%);
+    --bg-card: hsla(240, 6%, 9%, 0.7);
+    --border-glass: hsla(0, 0%, 100%, 0.05);
+    --text-primary: hsl(240, 5%, 96%);
+    --text-secondary: hsl(240, 5%, 65%);
+    
+    /* Colores Temáticos / Acentos */
+    --accent-akai: hsl(14, 100%, 51%);       /* Naranja-Rojo Fuego */
+    --accent-akai-glow: hsla(14, 100%, 51%, 0.3);
+    
+    --accent-ableton: hsl(263, 83%, 62%);    /* Violeta Profundo */
+    --accent-ableton-glow: hsla(263, 83%, 62%, 0.35);
+    
+    --signal-cyan: hsl(189, 94%, 43%);       /* Cian Osciloscopio */
+    --signal-cyan-glow: hsla(189, 94%, 43%, 0.4);
+    
+    --signal-green: hsl(142, 70%, 45%);
+    --signal-green-glow: hsla(142, 70%, 45%, 0.3);
+    
+    /* Tipografía */
+    --font-header: 'Outfit', -apple-system, sans-serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+}
+
+/* ==========================================================================
+   RESET & CONFIGURACIÓN GENERAL
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-bottom: 80px; /* Espacio para barra de nav inferior */
+    position: relative;
+}
+
+/* Cuadrícula decorativa cyberpunk */
+.cyber-grid {
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-position: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   COMPONENTES PREMIUM (GLASS & CARDS)
+   ========================================================================== */
+.glass-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Botones con Micro-animaciones */
+.btn {
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: var(--font-header);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 18px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-secondary {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary.active {
+    background-color: var(--accent-ableton-glow);
+    border-color: var(--accent-ableton);
+    color: var(--text-primary);
+    box-shadow: 0 0 10px var(--accent-ableton-glow);
+}
+
+.btn-accent {
+    background-color: var(--accent-akai);
+    color: #fff;
+    box-shadow: 0 4px 14px var(--accent-akai-glow);
+}
+
+.btn-accent:hover {
+    background-color: hsl(14, 100%, 57%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px var(--accent-akai-glow);
+}
+
+.btn-accent:active {
+    transform: translateY(1px);
+}
+
+/* Badges */
+.badge {
+    background-color: var(--accent-ableton-glow);
+    border: 1px solid var(--accent-ableton);
+    color: var(--text-primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   ESTRUCTURA DE NAVEGACIÓN Y HEADER
+   ========================================================================== */
+.app-header {
+    background-color: rgba(9, 9, 11, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-glass);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: var(--font-header);
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 0.05em;
+}
+
+.logo-accent {
+    color: var(--accent-akai);
+    margin-right: 2px;
+}
+
+/* Estado MIDI */
+.midi-status {
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-glass);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+}
+
+.status-indicator {
+    border-radius: 50%;
+    height: 8px;
+    width: 8px;
+    transition: all 0.3s ease;
+}
+
+.status-indicator.red {
+    background-color: #ef4444;
+    box-shadow: 0 0 8px #ef4444;
+}
+
+.status-indicator.green {
+    background-color: var(--signal-green);
+    box-shadow: 0 0 10px var(--signal-green);
+}
+
+.status-text {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.app-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Barra de Navegación Inferior (Móvil) */
+.app-nav {
+    background-color: rgba(9, 9, 11, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border-glass);
+    bottom: 0;
+    display: flex;
+    justify-content: space-around;
+    left: 0;
+    padding: 10px 0;
+    position: fixed;
+    right: 0;
+    z-index: 100;
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    opacity: 0.6;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    width: 20%;
+}
+
+.nav-item:active {
+    transform: scale(0.95);
+}
+
+.nav-icon {
+    font-size: 20px;
+}
+
+.nav-label {
+    color: var(--text-primary);
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.nav-item.active {
+    opacity: 1;
+}
+
+.nav-item.active .nav-icon {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 0 5px var(--accent-akai-glow));
+}
+
+.nav-item.active .nav-label {
+    color: var(--accent-akai);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   SECCIÓN 1: DASHBOARD
+   ========================================================================== */
+.hero-card {
+    background: linear-gradient(135deg, hsla(240, 6%, 15%, 0.8) 0%, hsla(240, 6%, 9%, 0.8) 100%);
+    border: 1px solid var(--border-glass);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.hero-card h1 {
+    font-family: var(--font-header);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.hero-card p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.daily-challenge {
+    background-color: rgba(255, 69, 0, 0.04);
+    border: 1px solid rgba(255, 69, 0, 0.15);
+    border-radius: 12px;
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+}
+
+.challenge-icon {
+    font-size: 24px;
+}
+
+.challenge-details h3 {
+    font-family: var(--font-header);
+    font-size: 15px;
+    margin-bottom: 2px;
+    color: var(--accent-akai);
+}
+
+.challenge-details p {
+    margin-bottom: 0;
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.quick-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.stat-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-family: var(--font-header);
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--accent-ableton);
+    margin-bottom: 4px;
+    text-shadow: 0 0 15px var(--accent-ableton-glow);
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   SECCIÓN 2: TEORÍA AL VUELO
+   ========================================================================== */
+.module-header {
+    margin-bottom: 20px;
+}
+
+.module-header h2 {
+    font-family: var(--font-header);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.module-header p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.selectors-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.selector-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.selector-group label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.selector-group select {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px;
+    outline: none;
+    cursor: pointer;
+}
+
+/* El Teclado de 25 Teclas */
+.keyboard-container {
+    padding: 15px;
+}
+
+.octave-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.octave-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.keyboard {
+    background-color: #121214;
+    border-radius: 8px;
+    display: flex;
+    height: 150px;
+    padding: 0 4px 4px;
+    position: relative;
+    user-select: none;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.key {
+    cursor: pointer;
+    position: relative;
+    border-radius: 0 0 4px 4px;
+    transition: background-color 0.1s ease, box-shadow 0.1s ease;
+}
+
+.key.white {
+    background-color: #f4f4f5;
+    border: 1px solid #d4d4d8;
+    height: 100%;
+    width: calc(100% / 15); /* 15 teclas blancas en 2 octavas */
+    min-width: 32px;
+    z-index: 1;
+}
+
+.key.white span {
+    bottom: 8px;
+    color: #71717a;
+    font-size: 10px;
+    font-weight: 600;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.key.black {
+    background-color: #18181b;
+    border: 1px solid #09090b;
+    height: 60%;
+    width: calc(100% / 24); /* Ajuste relativo */
+    min-width: 18px;
+    margin-left: calc(-18px / 2);
+    margin-right: calc(-18px / 2);
+    z-index: 2;
+}
+
+/* Efectos de Presión de Teclas */
+.key.white.active {
+    background: linear-gradient(to bottom, #f4f4f5 0%, var(--accent-akai-glow) 100%);
+    box-shadow: inset 0 0 10px var(--accent-akai);
+}
+
+.key.black.active {
+    background: linear-gradient(to bottom, #18181b 0%, var(--accent-akai) 100%);
+    box-shadow: 0 0 12px var(--accent-akai);
+}
+
+/* Resaltar teclas sugeridas de la Escala */
+.key.white.scale-guide {
+    border-bottom: 4px solid var(--signal-cyan);
+}
+
+.key.black.scale-guide {
+    box-shadow: inset 0 -4px 0 var(--signal-cyan);
+}
+
+/* Keyboard shortcut badges */
+.key-badge {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    font-weight: 700;
+    font-family: var(--font-header);
+    color: #71717a;
+    background: rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 3px;
+    padding: 1px 4px;
+    pointer-events: none;
+    opacity: 0.65;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    white-space: nowrap;
+    transition: opacity 0.1s ease, color 0.1s ease;
+}
+
+.key.black .key-badge {
+    bottom: 8px;
+    font-size: 7px;
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #555;
+    padding: 1px 2px;
+}
+
+.key.active .key-badge {
+    opacity: 1;
+    color: var(--accent-akai);
+}
+
+/* Recetario de progresiones */
+.progressions-container h3 {
+    font-family: var(--font-header);
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.progression-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.progression-item {
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-glass);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 15px;
+}
+
+.prog-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.prog-title {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.prog-chords {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   SECCIÓN 3: SINTELAB (SÍNTESIS E INTERFAZ)
+   ========================================================================== */
+.synth-sandbox h3 {
+    font-family: var(--font-header);
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.synth-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.synth-block {
+    background-color: rgba(255, 255, 255, 0.01);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.synth-block h4 {
+    font-family: var(--font-header);
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* VCO Wave selectors */
+.wave-selectors {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.wave-selectors .btn {
+    padding: 8px;
+    font-size: 12px;
+}
+
+.osc-container {
+    background-color: #070708;
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#oscilloscope {
+    width: 100%;
+    height: 100%;
+}
+
+/* VCF Pad X/Y */
+.filter-pad-container {
+    margin-bottom: 10px;
+}
+
+.pad-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.filter-pad {
+    background-color: #070708;
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    height: 130px;
+    position: relative;
+    cursor: crosshair;
+    overflow: hidden;
+}
+
+.filter-pad::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    border-top: 1px dashed rgba(255, 255, 255, 0.05);
+}
+
+.filter-pad::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 0; bottom: 0;
+    border-left: 1px dashed rgba(255, 255, 255, 0.05);
+}
+
+.pad-cursor {
+    background-color: var(--signal-cyan);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    height: 16px;
+    width: 16px;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    top: 50%;
+    left: 50%;
+    pointer-events: none;
+    box-shadow: 0 0 10px var(--signal-cyan);
+    transition: transform 0.1s ease;
+}
+
+.filter-pad:active .pad-cursor {
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+.filter-values {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.filter-values strong {
+    color: var(--signal-cyan);
+}
+
+/* ADSR Vertical Sliders */
+.adsr-sliders {
+    display: flex;
+    justify-content: space-around;
+    height: 140px;
+    padding: 10px 0;
+}
+
+.slider-vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+}
+
+.slider-vertical input[type="range"] {
+    writing-mode: vertical-lr;
+    direction: rtl;
+    width: 8px;
+    height: 80px;
+    background-color: rgba(255, 255, 255, 0.05);
+    outline: none;
+    border-radius: 4px;
+    appearance: none;
+    cursor: ns-resize;
+}
+
+.slider-vertical input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--accent-ableton);
+    box-shadow: 0 0 8px var(--accent-ableton-glow);
+    cursor: ns-resize;
+}
+
+.slider-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.slider-val {
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* Asistente de Mapeo */
+.mapping-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.mapping-header h3 {
+    font-family: var(--font-header);
+    font-size: 15px;
+}
+
+.mapping-header select {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    color: var(--text-primary);
+    padding: 6px 12px;
+    font-size: 13px;
+    outline: none;
+}
+
+.knobs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.knob-item {
+    background-color: rgba(255, 255, 255, 0.01);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 12px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.knob-graphic {
+    background: radial-gradient(circle, #27272a 0%, #09090b 100%);
+    border: 2px solid var(--border-glass);
+    border-radius: 50%;
+    height: 42px;
+    width: 42px;
+    position: relative;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.knob-indicator {
+    background-color: var(--accent-akai);
+    height: 12px;
+    width: 2px;
+    left: 50%;
+    position: absolute;
+    top: 4px;
+    transform: translateX(-50%);
+    transform-origin: bottom center;
+    transition: transform 0.1s ease;
+}
+
+.knob-item.active .knob-graphic {
+    border-color: var(--accent-akai);
+    box-shadow: 0 0 10px var(--accent-akai-glow);
+}
+
+.knob-label {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.knob-cc {
+    font-size: 9px;
+    color: var(--text-secondary);
+}
+
+.mapping-instructions {
+    background-color: rgba(255, 255, 255, 0.01);
+    border-left: 3px solid var(--accent-akai);
+    padding: 10px 15px;
+    border-radius: 0 8px 8px 0;
+}
+
+.mapping-instructions h5 {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.mapping-instructions ol {
+    padding-left: 15px;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.mapping-instructions li {
+    margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   SECCIÓN 4: BEAT MACHINE (DRUM PADS & SECUENCIADOR)
+   ========================================================================== */
+.beat-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.pads-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.pads-header h3 {
+    font-family: var(--font-header);
+    font-size: 15px;
+}
+
+.pads-layout {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.pad {
+    background: radial-gradient(circle, #27272a 0%, #18181b 100%);
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    cursor: pointer;
+    height: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    position: relative;
+    user-select: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+    transition: all 0.08s ease;
+}
+
+.pad span {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.pad small {
+    font-size: 9px;
+    color: var(--text-secondary);
+}
+
+.pad:active, .pad.active {
+    transform: scale(0.96);
+    background: radial-gradient(circle, var(--accent-akai-glow) 0%, var(--accent-akai) 100%);
+    border-color: #fff;
+    box-shadow: 0 0 15px var(--accent-akai-glow);
+}
+
+/* Secuenciador */
+.seq-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.seq-header h3 {
+    font-family: var(--font-header);
+    font-size: 15px;
+}
+
+.seq-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.tempo-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tempo-control label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.tempo-control input {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-glass);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-size: 13px;
+    width: 60px;
+    padding: 6px;
+    text-align: center;
+    outline: none;
+}
+
+.sequencer-matrix {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.seq-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.row-label {
+    width: 55px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    gap: 4px;
+    flex-grow: 1;
+}
+
+.step {
+    background-color: #121214;
+    border: 1px solid var(--border-glass);
+    border-radius: 4px;
+    height: 24px;
+    cursor: pointer;
+    transition: background-color 0.1s ease;
+}
+
+.step.active {
+    background-color: var(--accent-ableton);
+    box-shadow: 0 0 6px var(--accent-ableton-glow);
+}
+
+.step.playing {
+    border-color: var(--signal-cyan);
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   SECCIÓN 5: RUTA DE APRENDIZAJE (ROADMAP)
+   ========================================================================== */
+.roadmap {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    position: relative;
+    padding-left: 10px;
+}
+
+/* Línea de fondo del roadmap */
+.roadmap::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    bottom: 15px;
+    left: 21px;
+    width: 2px;
+    background-color: rgba(255, 255, 255, 0.05);
+    z-index: 1;
+}
+
+.roadmap-month {
+    position: relative;
+    z-index: 2;
+}
+
+.month-title {
+    font-family: var(--font-header);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent-ableton);
+    margin-bottom: 15px;
+    padding-left: 30px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.roadmap-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.roadmap-step {
+    display: flex;
+    gap: 15px;
+    padding-left: 10px;
+}
+
+.step-badge {
+    background-color: #18181b;
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    color: var(--text-secondary);
+    font-family: var(--font-header);
+    font-weight: 700;
+    font-size: 13px;
+    height: 24px;
+    width: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.step-content {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 15px;
+    width: 100%;
+}
+
+.step-content h4 {
+    font-family: var(--font-header);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.step-content p {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Estados de los pasos */
+.roadmap-step.completed .step-badge {
+    background-color: var(--signal-green-glow);
+    border-color: var(--signal-green);
+    color: #fff;
+    box-shadow: 0 0 10px var(--signal-green-glow);
+}
+
+.roadmap-step.completed .step-content {
+    border-color: rgba(34, 197, 94, 0.1);
+}
+
+.roadmap-step.current .step-badge {
+    background-color: var(--accent-akai);
+    border-color: #fff;
+    color: #fff;
+    box-shadow: 0 0 12px var(--accent-akai-glow);
+}
+
+.roadmap-step.current .step-content {
+    border-color: rgba(255, 69, 0, 0.25);
+    background-color: rgba(255, 69, 0, 0.01);
+}
+
+.roadmap-step.locked {
+    opacity: 0.5;
+}
+
+/* ==========================================================================
+   DISEÑO RESPONSIVO (PANTALLAS GRANDES Y TABLETAS)
+   ========================================================================== */
+@media (min-width: 768px) {
+    body {
+        padding-bottom: 0;
+        padding-left: 220px; /* Sidebar izquierdo en lugar de bottom bar */
+    }
+    
+    .app-header {
+        padding: 20px 40px;
+    }
+    
+    .app-content {
+        padding: 40px;
+    }
+    
+    /* Transformar Nav Inferior a Sidebar */
+    .app-nav {
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 20px;
+        width: 220px;
+        top: 0;
+        bottom: 0;
+        right: auto;
+        border-top: none;
+        border-right: 1px solid var(--border-glass);
+        padding: 40px 20px;
+        background-color: #09090b;
+    }
+    
+    .nav-item {
+        flex-direction: row;
+        width: 100%;
+        gap: 15px;
+        padding: 10px 15px;
+        border-radius: 8px;
+        opacity: 0.7;
+    }
+    
+    .nav-item:hover {
+        background-color: rgba(255, 255, 255, 0.02);
+        opacity: 0.9;
+    }
+    
+    .nav-item.active {
+        background-color: rgba(255, 69, 0, 0.06);
+        border: 1px solid rgba(255, 69, 0, 0.15);
+    }
+    
+    .nav-item.active .nav-icon {
+        transform: none;
+    }
+    
+    .nav-label {
+        font-size: 13px;
+        font-weight: 500;
+    }
+    
+    /* Layouts en rejillas de dos columnas */
+    .quick-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .selectors-container {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .synth-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 15px;
+    }
+    
+    .beat-grid {
+        grid-template-columns: 1fr 1.3fr;
+    }
+}

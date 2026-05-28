@@ -1,0 +1,22 @@
+{
+  "name": "Pocket Producer Companion App",
+  "short_name": "Pocket Producer",
+  "description": "El compañero didáctico e interactivo para tu AKAI MPK mini, Ableton Live y Arturia V Collection.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}
